@@ -8,7 +8,7 @@ After downloading the template, you have some prerequisites to install. Then you
 
 ### ⚙️Install prerequisites (once for a machine)
 
-- **Node Installation:** [Install node js](https://nodejs.org/en/download/) [Recommended LTS version]
+- Install [Node.js 26.x](https://nodejs.org/en/download/).
 
 ### 🖥️Local setup
 
