@@ -24,7 +24,6 @@ if (theme.fonts.font_family.secondary) {
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     screens: {
       sm: "540px",
@@ -33,22 +32,7 @@ module.exports = {
       xl: "1280px",
       "2xl": "1536px",
     },
-    container: {
-      center: true,
-      padding: "2rem",
-    },
     extend: {
-      colors: {
-        text: "var(--color-text)",
-        light: "var(--color-light)",
-        dark: "var(--color-dark)",
-        primary: "var(--color-primary)",
-        secondary: "var(--color-secondary)",
-        body: "var(--color-body)",
-        border: "var(--color-border)",
-        "theme-light": "var(--color-theme-light)",
-        "theme-dark": "var(--color-theme-dark)",
-      },
       fontSize: {
         base: font_base + "px",
         h1: h1 + "rem",
@@ -63,22 +47,18 @@ module.exports = {
       },
       fontFamily: {
         primary: [fontPrimary, fontPrimaryType],
-        secondary: [fontSecondary, fontSecondaryType],
+        secondary: fontSecondary
+          ? [fontSecondary, fontSecondaryType]
+          : [fontPrimary, fontPrimaryType],
       },
     },
   },
   plugins: [
     require("@tailwindcss/typography"),
-    require("@tailwindcss/forms"),
+    require("@tailwindcss/forms")({ strategy: "base" }),
     require("tailwind-bootstrap-grid")({
-      generateContainer: false,
-      gridGutters: {
-        1: "0.5rem",
-        2: "0.75rem",
-        3: "1.25rem",
-        4: "2rem",
-        5: "3.5rem",
-      },
+      generate_container: false,
+      grid_gutters: [1, "0.5rem", 2, "0.75rem", 3, "1.25rem", 4, "2rem", 5, "3.5rem"],
     }),
   ],
 };
