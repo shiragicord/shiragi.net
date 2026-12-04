@@ -1,0 +1,22 @@
+@import "tailwindcss" source(none);
+@import "./base.css" layer(base);
+@import "./components.css" layer(components);
+@import "./navigation.css";
+@import "./buttons.css" layer(components);
+@import "./utilities.css" layer(utilities);
+
+@config "../../tailwind.config.js";
+@source "../";
+@source not inline("container");
+
+@theme inline {
+  --color-text: var(--site-color-text);
+  --color-light: var(--site-color-light);
+  --color-dark: var(--site-color-dark);
+  --color-primary: var(--site-color-primary);
+  --color-secondary: var(--site-color-secondary);
+  --color-body: var(--site-color-body);
+  --color-border: var(--site-color-border);
+  --color-theme-light: var(--site-color-theme-light);
+  --color-theme-dark: var(--site-color-theme-dark);
+}

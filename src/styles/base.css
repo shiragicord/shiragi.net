@@ -1,0 +1,82 @@
+*,
+::before,
+::after,
+::backdrop,
+::file-selector-button {
+  border-color: #e5e7eb;
+}
+
+:root {
+  color-scheme: light;
+  --site-color-primary: #01ad9f;
+  --site-color-secondary: #747577;
+  --site-color-body: #fff;
+  --site-color-border: #d5d5d5;
+  --site-color-theme-light: #fafafa;
+  --site-color-theme-dark: #152035;
+  --site-color-text: #747577;
+  --site-color-dark: #152035;
+  --site-color-light: #a1a5ae;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --site-color-primary: #01ad9f;
+    --site-color-secondary: #cbd5e1;
+    --site-color-body: #181a1b;
+    --site-color-border: #334155;
+    --site-color-theme-light: #1e293b;
+    --site-color-theme-dark: #020617;
+    --site-color-text: #cbd5e1;
+    --site-color-dark: #f8fafc;
+    --site-color-light: #94a3b8;
+  }
+}
+
+html {
+  @apply text-base;
+}
+
+body {
+  @apply bg-body font-primary font-normal leading-relaxed text-text;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-primary font-bold leading-tight text-dark;
+}
+
+h1,
+.h1 {
+  @apply text-h1-sm md:text-h1;
+}
+
+h2,
+.h2 {
+  @apply text-h2-sm md:text-h2;
+}
+
+h3,
+.h3 {
+  @apply text-h3-sm md:text-h3;
+}
+
+h4,
+.h4 {
+  @apply text-h4;
+}
+
+h5,
+.h5 {
+  @apply text-h5;
+}
+
+h6,
+.h6 {
+  @apply text-h6;
+}
